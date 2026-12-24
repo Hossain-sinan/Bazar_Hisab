@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {"type": "integer"},
+    "report_date": {"type": "string"},
+    "source": {"type": "string"},
+    "source_url": {"type": "string"},
+    "fetched_at": {"type": "string"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name_bn": {"type": "string"},
+          "name_en": {"type": "string"},
+          "group": {"type": "string"},
+          "unit": {"type": "string"},
+          "price_low": {"type": ["number", "null"]},
+          "price_high": {"type": ["number", "null"]},
+          "price_avg": {"type": ["number", "null"]},
+          "prev_week": {
+            "type": "object",
+            "properties": {
+              "low": {"type": ["number", "null"]},
+              "high": {"type": ["number", "null"]}
+            }
+          },
+          "prev_month": {
+            "type": "object",
+            "properties": {
+              "low": {"type": ["number", "null"]},
+              "high": {"type": ["number", "null"]}
+            }
+          },
+          "prev_year": {
+            "type": "object",
+            "properties": {
+              "low": {"type": ["number", "null"]},
+              "high": {"type": ["number", "null"]}
+            }
+          },
+          "verified": {"type": "boolean"}
+        },
+        "required": ["name_bn", "name_en", "group", "unit", "price_low", "price_high", "price_avg"]
+      }
+    }
+  },
+  "required": ["schema_version", "report_date", "items"]
+}

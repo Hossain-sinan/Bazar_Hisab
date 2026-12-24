@@ -1,0 +1,38 @@
+name: bazar_hisab
+description: "Daily market expense tracker and smart buying guide for Bangladesh."
+publish_to: 'none'
+version: 1.0.1+2
+
+environment:
+  sdk: '>=3.1.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  sqflite: ^2.3.2
+  path: ^1.9.0
+  provider: ^6.1.2
+  intl: ^0.19.0
+  fl_chart: ^0.68.0
+  flutter_local_notifications: ^17.1.2
+  shared_preferences: ^2.2.3
+  http: ^1.2.1
+  html: ^0.15.6
+  google_fonts: ^6.2.1
+  pdf: ^3.10.8
+  printing: ^5.16.0
+  path_provider: ^2.1.3
+  file_picker: ^13.6.3
+  workmanager: ^0.10.11
+  flutter_secure_storage: ^11.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sample_market_data.json

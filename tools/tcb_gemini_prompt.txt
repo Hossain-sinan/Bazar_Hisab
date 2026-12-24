@@ -1,0 +1,9 @@
+This is an official Trading Corporation of Bangladesh (TCB) daily retail price report for Dhaka.
+Extract every row in the report exactly. Do not guess or calculate. Copy printed numbers exactly.
+Convert Bangla digits to normal ASCII digits. If a value is missing, return null.
+Keep the Bangla item name exactly as printed. Add a short English name.
+Keep the unit exactly as printed, even if it is kg, litre, dozen, hali, piece, or another unit.
+For each item, return today's low and high retail prices and the average if it is printed or clearly shown.
+If the report contains previous-week, previous-month, and previous-year columns, extract those values.
+The report date and title must come from the document, not from the PDF URL or folder name.
+Do not invent product names, units, prices, ranges, or comparison values.
