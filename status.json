@@ -1,5 +1,5 @@
 {
   "ok": false,
-  "error": "Gemini extraction differed across two runs; marking items unverified",
-  "time": "2026-12-25T17:19:54.095702+00:00"
+  "error": "Expecting ',' delimiter: line 14 column 65392 (char 65696)",
+  "time": "2026-12-25T17:27:42.763339+00:00"
 }
