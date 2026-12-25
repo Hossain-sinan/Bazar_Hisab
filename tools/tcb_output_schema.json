@@ -15,28 +15,28 @@
           "name_en": {"type": "string"},
           "group": {"type": "string"},
           "unit": {"type": "string"},
-          "price_low": {"type": ["number", "null"]},
-          "price_high": {"type": ["number", "null"]},
-          "price_avg": {"type": ["number", "null"]},
+          "price_low": {"type": "number"},
+          "price_high": {"type": "number"},
+          "price_avg": {"type": "number"},
           "prev_week": {
             "type": "object",
             "properties": {
-              "low": {"type": ["number", "null"]},
-              "high": {"type": ["number", "null"]}
+              "low": {"type": "number"},
+              "high": {"type": "number"}
             }
           },
           "prev_month": {
             "type": "object",
             "properties": {
-              "low": {"type": ["number", "null"]},
-              "high": {"type": ["number", "null"]}
+              "low": {"type": "number"},
+              "high": {"type": "number"}
             }
           },
           "prev_year": {
             "type": "object",
             "properties": {
-              "low": {"type": ["number", "null"]},
-              "high": {"type": ["number", "null"]}
+              "low": {"type": "number"},
+              "high": {"type": "number"}
             }
           },
           "verified": {"type": "boolean"}
