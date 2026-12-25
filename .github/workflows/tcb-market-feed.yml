@@ -10,7 +10,9 @@ on:
     branches:
       - main
     paths:
+      - ".github/workflows/tcb-market-feed.yml"
       - "tools/tcb_json_feed.py"
+      - "tools/requirements-tcb.txt"
       - "tools/tcb_gemini_prompt.txt"
       - "tools/tcb_config.json"
       - "tools/tcb_output_schema.json"
@@ -38,8 +40,10 @@ jobs:
       - name: Install OCR and PDF tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y tesseract-ocr tesseract-ocr-ben poppler-utils
+          sudo apt-get install -y ca-certificates tesseract-ocr tesseract-ocr-ben poppler-utils
+          sudo update-ca-certificates
           python -m pip install --upgrade pip
+          python -m pip install --upgrade certifi
           python -m pip install -r tools/requirements-tcb.txt
 
       - name: Generate TCB JSON feed
