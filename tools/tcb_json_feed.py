@@ -329,7 +329,11 @@ def main():
         first = gemini_generate(pdf_path, api_key)
         second = gemini_generate(pdf_path, api_key)
         if json.dumps(first, sort_keys=True) != json.dumps(second, sort_keys=True):
-            raise RuntimeError("Gemini extraction differed across two runs; marking items unverified")
+            items = first.get("items") if isinstance(first, dict) else None
+            if isinstance(items, list):
+                for item in items:
+                    if isinstance(item, dict):
+                        item["verified"] = False
         result = validate_result(first, listing_date, pdf_url, pdf_path)
 
         latest_path = output_dir / "latest.json"
