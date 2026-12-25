@@ -184,7 +184,7 @@ def gemini_generate(pdf_path, api_key):
         "contents": contents,
         "generationConfig": {
             "temperature": 0,
-            "maxOutputTokens": 65536,
+            "maxOutputTokens": 131072,
             "responseMimeType": "application/json",
             "responseSchema": SCHEMA,
         },

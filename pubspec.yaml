@@ -1,7 +1,7 @@
 name: bazar_hisab
 description: "Daily market expense tracker and smart buying guide for Bangladesh."
 publish_to: 'none'
-version: 1.0.6+7
+version: 1.0.7+8
 
 environment:
   sdk: '>=3.1.0 <4.0.0'
