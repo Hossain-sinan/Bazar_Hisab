@@ -165,17 +165,21 @@ def gemini_generate(pdf_path, api_key):
             ]}
         ]
     else:
-        upload_url = f"{base_url}/upload/v1beta/files?key={api_key}"
-        headers = {"X-Goog-Upload-Protocol": "raw", "X-Goog-Upload-Header-Content-Type": "application/pdf"}
+        upload_url = f"{base_url}/upload/v1beta/files"
+        headers = {
+            "x-goog-api-key": api_key,
+            "X-Goog-Upload-Protocol": "raw",
+            "X-Goog-Upload-Header-Content-Type": "application/pdf",
+        }
         upload = requests.post(upload_url, headers=headers, data=pdf_bytes, timeout=CONFIG["http_timeout_seconds"])
         upload.raise_for_status()
         uploaded = upload.json()["file"]
         contents = [{"role": "user", "parts": [
             {"text": prompt},
-            {"file_data": {"mime_type": "application/pdf", "file_uri": uploaded["uri"]}},
+            {"fileData": {"mimeType": "application/pdf", "fileUri": uploaded["uri"]}},
         ]}]
 
-    endpoint = f"{base_url}/v1beta/models/{model}:generateContent?key={api_key}"
+    endpoint = f"{base_url}/v1beta/models/{model}:generateContent"
     body = {
         "contents": contents,
         "generationConfig": {
@@ -184,8 +188,17 @@ def gemini_generate(pdf_path, api_key):
             "responseSchema": SCHEMA,
         },
     }
-    response = requests.post(endpoint, json=body, timeout=CONFIG["http_timeout_seconds"])
-    response.raise_for_status()
+    response = requests.post(
+        endpoint,
+        headers={"x-goog-api-key": api_key},
+        json=body,
+        timeout=CONFIG["http_timeout_seconds"],
+    )
+    if response.status_code != 200:
+        raise RuntimeError(
+            f"Gemini generateContent returned {response.status_code}: "
+            f"{response.text[:500]}"
+        )
     payload = response.json()
     text = payload["candidates"][0]["content"]["parts"][0]["text"]
     return json.loads(text)
@@ -272,9 +285,12 @@ def validate_result(result, listing_date, pdf_url, pdf_path):
 
 
 def write_status(output_dir, errors):
+    error_text = str(errors)
+    error_text = re.sub(r"key=[^&\\s]+", "key=[REDACTED]", error_text)
+    error_text = re.sub(r"(AIza[A-Za-z0-9_-]{20,})", "[REDACTED]", error_text)
     status = {
         "ok": False,
-        "error": str(errors),
+        "error": error_text,
         "time": datetime.now(timezone.utc).isoformat(),
     }
     (output_dir / "status.json").write_text(json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8")
