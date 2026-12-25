@@ -869,7 +869,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
           'price_high, price_avg, prev_week, prev_month, prev_year, and verified. '
           'Use null for missing values.';
       final uri = Uri.parse(
-        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
       );
       final response = await http
           .post(
@@ -1558,7 +1558,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
           'price_avg, prev_week, prev_month, prev_year, and verified. '
           'Use null for missing values and only set verified true when the value appears in the PDF.';
       final uri = Uri.parse(
-        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
       );
       final response = await http
           .post(
