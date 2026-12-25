@@ -36,9 +36,32 @@ def iso_date(text):
 
 
 def fetch_listing():
-    url = CONFIG["listing_url"]
-    response = requests.get(url, headers={"User-Agent": "BazarHisab-TCBFeed/1.0"}, timeout=CONFIG["http_timeout_seconds"])
-    response.raise_for_status()
+    urls = CONFIG.get("listing_urls") or [CONFIG["listing_url"]]
+    if CONFIG["listing_url"] not in urls:
+        urls.insert(0, CONFIG["listing_url"])
+
+    errors = []
+    response = None
+    url = urls[0]
+    for candidate in urls:
+        for attempt in range(3):
+            try:
+                url = candidate
+                candidate_response = requests.get(
+                    candidate,
+                    headers={"User-Agent": "BazarHisab-TCBFeed/1.0"},
+                    timeout=CONFIG["http_timeout_seconds"],
+                )
+                candidate_response.raise_for_status()
+                response = candidate_response
+                break
+            except requests.RequestException as error:
+                errors.append(f"{candidate} attempt {attempt + 1}: {error}")
+        if response is not None:
+            break
+    if response is None:
+        raise RuntimeError("Unable to reach TCB listing; " + "; ".join(errors))
+
     soup = BeautifulSoup(response.text, "html.parser")
     reports = {}
     date_pattern = re.compile(r"(\d{2}|[০-৯]{2})-(\d{2}|[০-৯]{2})-(\d{4}|[০-৯]{4})")
@@ -272,7 +295,7 @@ def main():
     except Exception as error:
         write_status(output_dir, error)
         print(f"FAILED: {error}", file=sys.stderr)
-        raise
+        print("Keeping any existing feed files and publishing the failure status.", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,8 @@
 {
   "listing_url": "https://tcb.gov.bd/pages/daily-rmps",
+  "listing_urls": [
+    "https://tcb.gov.bd/pages/daily-rmps"
+  ],
   "model": "gemini-2.5-flash",
   "api_base_url": "https://generativelanguage.googleapis.com",
   "http_timeout_seconds": 120,
