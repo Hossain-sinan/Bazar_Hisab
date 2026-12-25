@@ -184,6 +184,7 @@ def gemini_generate(pdf_path, api_key):
         "contents": contents,
         "generationConfig": {
             "temperature": 0,
+            "maxOutputTokens": 65536,
             "responseMimeType": "application/json",
             "responseSchema": SCHEMA,
         },
@@ -201,7 +202,15 @@ def gemini_generate(pdf_path, api_key):
         )
     payload = response.json()
     text = payload["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(text)
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.IGNORECASE)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        result, _ = json.JSONDecoder().raw_decode(cleaned)
+        return result
 
 
 def number(value):

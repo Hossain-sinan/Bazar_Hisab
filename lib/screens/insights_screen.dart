@@ -895,6 +895,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
               ],
               'generationConfig': {
                 'temperature': 0,
+                'maxOutputTokens': 65536,
                 'responseMimeType': 'application/json',
               },
             }),
@@ -1584,6 +1585,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
               ],
               'generationConfig': {
                 'temperature': 0,
+                'maxOutputTokens': 65536,
                 'responseMimeType': 'application/json',
               },
             }),
