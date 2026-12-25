@@ -3,6 +3,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin
@@ -189,16 +190,27 @@ def gemini_generate(pdf_path, api_key):
             "responseSchema": SCHEMA,
         },
     }
-    response = requests.post(
-        endpoint,
-        headers={"x-goog-api-key": api_key},
-        json=body,
-        timeout=CONFIG["http_timeout_seconds"],
-    )
-    if response.status_code != 200:
+    response = None
+    for attempt in range(3):
+        response = requests.post(
+            endpoint,
+            headers={"x-goog-api-key": api_key},
+            json=body,
+            timeout=CONFIG["http_timeout_seconds"],
+        )
+        if response.status_code == 200:
+            break
+        if response.status_code not in (429, 503):
+            raise RuntimeError(
+                f"Gemini generateContent returned {response.status_code}: "
+                f"{response.text[:500]}"
+            )
+        if attempt < 2:
+            time.sleep(20 * (attempt + 1))
+    if response is None or response.status_code != 200:
         raise RuntimeError(
-            f"Gemini generateContent returned {response.status_code}: "
-            f"{response.text[:500]}"
+            f"Gemini generateContent remained unavailable "
+            f"(HTTP {response.status_code if response else 'unknown'})"
         )
     payload = response.json()
     text = payload["candidates"][0]["content"]["parts"][0]["text"]
