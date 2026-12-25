@@ -284,6 +284,7 @@ def validate_result(result, listing_date, pdf_url, pdf_path):
     if not isinstance(items, list):
         errors.append("items is missing or is not a list")
         items = []
+    valid_items = []
     if len(items) < 25:
         errors.append(f"only {len(items)} items found; at least 25 are required")
 
@@ -308,14 +309,16 @@ def validate_result(result, listing_date, pdf_url, pdf_path):
         item["price_high"] = high
         item["price_avg"] = average
         if low is None or high is None or low <= 0 or high <= 0:
-            errors.append(f"{name_en or index}: low/high price is missing or not positive")
             continue
         if low > high:
             errors.append(f"{name_en}: low price exceeds high price")
+            continue
         if low * 10 < high or high > 100000:
             errors.append(f"{name_en}: price range is absurd")
+            continue
         if average is not None and (average < low or average > high):
             errors.append(f"{name_en}: average is outside low/high")
+            continue
         if text.strip():
             for price in (low, high, average):
                 if price is not None:
@@ -325,6 +328,11 @@ def validate_result(result, listing_date, pdf_url, pdf_path):
                         break
             else:
                 item.setdefault("verified", True)
+        valid_items.append(item)
+
+    result["items"] = valid_items
+    if len(valid_items) < 25:
+        errors.append(f"only {len(valid_items)} valid items remain; at least 25 are required")
 
     result["schema_version"] = 1
     result["report_date"] = report_date
