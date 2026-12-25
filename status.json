@@ -1,5 +1,5 @@
 {
   "ok": false,
-  "error": "PDF/listing date mismatch: PDF 2023-12-24, listing 2026-12-24; only 64 items found; at least 80 are required",
-  "time": "2026-12-25T17:55:04.161633+00:00"
+  "error": "Expecting ',' delimiter: line 14 column 65392 (char 65696)",
+  "time": "2026-12-25T18:16:30.235296+00:00"
 }
