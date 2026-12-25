@@ -1,5 +1,5 @@
 {
   "ok": false,
-  "error": "Gemini generateContent returned 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-  "time": "2026-12-25T18:29:10.791446+00:00"
+  "error": "Onion (Imported): low/high price is missing or not positive",
+  "time": "2026-12-25T18:38:28.656809+00:00"
 }
