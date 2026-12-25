@@ -1,5 +1,5 @@
 {
   "ok": false,
-  "error": "Gemini generateContent returned 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Invalid JSON payload received. Unknown name \\\"type\\\" at 'generation_config.response_schema.properties[5].value.items.properties[4].value': Proto field is not repeating, cannot start list.\\nInvalid JSON payload received. Unknown name \\\"type\\\" at 'generation_config.response_schema.properties[5].value.items.properties[5].value': Proto field is not repeating, cannot start list.\\nInvalid JSON payload received. Unknown name \\\"type\\\" at 'generation_config",
-  "time": "2026-12-25T15:54:23.160766+00:00"
+  "error": "Gemini generateContent returned 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\",\n    \"status\": \"NOT_FOUND\"\n  }\n}\n",
+  "time": "2026-12-25T15:58:28.422788+00:00"
 }
