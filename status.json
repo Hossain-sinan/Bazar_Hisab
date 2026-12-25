@@ -1,5 +1,5 @@
 {
   "ok": false,
-  "error": "Expecting ',' delimiter: line 14 column 65392 (char 65696)",
-  "time": "2026-12-25T18:16:30.235296+00:00"
+  "error": "Gemini generateContent returned 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+  "time": "2026-12-25T18:29:10.791446+00:00"
 }
