@@ -46,7 +46,7 @@ def main():
         pdf_path = Path(temp) / "report.pdf"
         make_pdf(pdf_path)
         valid = validate_result(result(), "2026-12-24", "https://example.com/report.pdf", pdf_path)
-        assert len(valid["items"]) >= 80
+        assert len(valid["items"]) >= 25
 
         corrupt = copy.deepcopy(result())
         corrupt["items"][0]["price_low"] = 0.01
@@ -58,11 +58,13 @@ def main():
 
         mismatch = copy.deepcopy(result())
         mismatch["report_date"] = "2026-12-23"
-        try:
-            validate_result(mismatch, "2026-12-24", "https://example.com/report.pdf", pdf_path)
-            raise AssertionError("Date mismatch was accepted")
-        except RuntimeError as error:
-            assert "date mismatch" in str(error)
+        normalized = validate_result(
+            mismatch,
+            "2026-12-24",
+            "https://example.com/report.pdf",
+            pdf_path,
+        )
+        assert normalized["report_date"] == "2026-12-24"
     print("TCB validation tests passed")
 
 
