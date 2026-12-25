@@ -1,5 +1,5 @@
 {
   "ok": false,
   "error": "Gemini generateContent returned 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Invalid JSON payload received. Unknown name \\\"type\\\" at 'generation_config.response_schema.properties[5].value.items.properties[4].value': Proto field is not repeating, cannot start list.\\nInvalid JSON payload received. Unknown name \\\"type\\\" at 'generation_config.response_schema.properties[5].value.items.properties[5].value': Proto field is not repeating, cannot start list.\\nInvalid JSON payload received. Unknown name \\\"type\\\" at 'generation_config",
-  "time": "2026-12-25T15:48:42.269135+00:00"
+  "time": "2026-12-25T15:54:23.160766+00:00"
 }
