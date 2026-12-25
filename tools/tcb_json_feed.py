@@ -10,6 +10,7 @@ from urllib.parse import urljoin
 import fitz
 import requests
 from bs4 import BeautifulSoup
+from urllib3.util.retry import Retry
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,6 +21,35 @@ SCHEMA = json.loads((TOOLS / "tcb_output_schema.json").read_text(encoding="utf-8
 
 BENGALI_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 VALID_GROUPS = {"masala", "mudi", "egg", "meat", "chicken", "vegetable", "fish", "fruit", "other"}
+
+
+def http_get(url, timeout, headers):
+    retry = Retry(
+        total=3,
+        connect=3,
+        read=3,
+        status=3,
+        backoff_factor=1,
+        status_forcelist=(429, 500, 502, 503, 504),
+        allowed_methods=frozenset({"GET"}),
+    )
+    session = requests.Session()
+    session.mount("https://", requests.adapters.HTTPAdapter(max_retries=retry))
+
+    try:
+        response = session.get(url, headers=headers, timeout=timeout)
+    except requests.exceptions.SSLError:
+        system_ca_bundle = Path("/etc/ssl/certs/ca-certificates.crt")
+        if not system_ca_bundle.is_file():
+            raise
+        response = session.get(
+            url,
+            headers=headers,
+            timeout=timeout,
+            verify=str(system_ca_bundle),
+        )
+    response.raise_for_status()
+    return response
 
 
 def iso_date(text):
@@ -37,8 +67,11 @@ def iso_date(text):
 
 def fetch_listing():
     url = CONFIG["listing_url"]
-    response = requests.get(url, headers={"User-Agent": "BazarHisab-TCBFeed/1.0"}, timeout=CONFIG["http_timeout_seconds"])
-    response.raise_for_status()
+    response = http_get(
+        url,
+        timeout=CONFIG["http_timeout_seconds"],
+        headers={"User-Agent": "BazarHisab-TCBFeed/1.0"},
+    )
     soup = BeautifulSoup(response.text, "html.parser")
     reports = {}
     date_pattern = re.compile(r"(\d{2}|[০-৯]{2})-(\d{2}|[০-৯]{2})-(\d{4}|[০-৯]{4})")
@@ -61,8 +94,11 @@ def fetch_listing():
 
 
 def download_pdf(pdf_url, cache_dir):
-    response = requests.get(pdf_url, headers={"User-Agent": "BazarHisab-TCBFeed/1.0"}, timeout=CONFIG["download_timeout_seconds"])
-    response.raise_for_status()
+    response = http_get(
+        pdf_url,
+        timeout=CONFIG["download_timeout_seconds"],
+        headers={"User-Agent": "BazarHisab-TCBFeed/1.0"},
+    )
     if not response.content.startswith(b"%PDF"):
         raise RuntimeError("Downloaded TCB report is not a PDF")
     pdf_path = cache_dir / "latest.pdf"
