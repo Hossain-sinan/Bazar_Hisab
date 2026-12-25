@@ -44,6 +44,7 @@ jobs:
           python -m pip install -r tools/requirements-tcb.txt
 
       - name: Generate TCB JSON feed
+        continue-on-error: true
         run: |
           mkdir -p public
           python tools/tcb_json_feed.py --cache-dir .tcb-cache --output-dir .

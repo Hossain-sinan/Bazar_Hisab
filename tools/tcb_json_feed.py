@@ -40,6 +40,22 @@ def iso_date(text):
 
 
 def fetch_listing():
+    direct_reports = CONFIG.get("direct_reports") or []
+    for report in direct_reports:
+        report_date = report.get("report_date")
+        pdf_url = report.get("pdf_url")
+        if report_date and pdf_url:
+            try:
+                response = requests.get(
+                    pdf_url,
+                    headers={"User-Agent": "BazarHisab-TCBFeed/1.0"},
+                    timeout=CONFIG["download_timeout_seconds"],
+                )
+                if response.ok and response.content.startswith(b"%PDF"):
+                    return report_date, pdf_url
+            except requests.RequestException:
+                pass
+
     urls = CONFIG.get("listing_urls") or [CONFIG["listing_url"]]
     if CONFIG["listing_url"] not in urls:
         urls.insert(0, CONFIG["listing_url"])
@@ -329,6 +345,7 @@ def main():
         write_status(output_dir, error)
         print(f"FAILED: {error}", file=sys.stderr)
         print("Keeping any existing feed files and publishing the failure status.", file=sys.stderr)
+        raise
 
 
 if __name__ == "__main__":

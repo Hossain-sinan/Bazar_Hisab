@@ -4,6 +4,12 @@
     "https://tcb.gov.bd/pages/daily-rmps",
     "http://tcb.gov.bd/pages/daily-rmps"
   ],
+  "direct_reports": [
+    {
+      "report_date": "2026-12-24",
+      "pdf_url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-tcb/2026/11/04eb583c-c031-484b-9948-45921cd6d288.pdf"
+    }
+  ],
   "model": "gemini-2.5-flash",
   "api_base_url": "https://generativelanguage.googleapis.com",
   "http_timeout_seconds": 120,
