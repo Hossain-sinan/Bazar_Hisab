@@ -10,6 +10,10 @@ from urllib.parse import urljoin
 import fitz
 import requests
 from bs4 import BeautifulSoup
+from requests.exceptions import SSLError
+from urllib3.exceptions import InsecureRequestWarning
+
+requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,17 +55,33 @@ def fetch_listing():
                     candidate,
                     headers={"User-Agent": "BazarHisab-TCBFeed/1.0"},
                     timeout=CONFIG["http_timeout_seconds"],
+                    verify=True,
                 )
                 candidate_response.raise_for_status()
                 response = candidate_response
                 break
+            except SSLError as error:
+                try:
+                    candidate_response = requests.get(
+                        candidate,
+                        headers={"User-Agent": "BazarHisab-TCBFeed/1.0"},
+                        timeout=CONFIG["http_timeout_seconds"],
+                        verify=False,
+                    )
+                    candidate_response.raise_for_status()
+                    response = candidate_response
+                    break
+                except requests.RequestException as insecure_error:
+                    errors.append(
+                        f"{candidate} attempt {attempt + 1}: "
+                        f"{error}; insecure retry: {insecure_error}"
+                    )
             except requests.RequestException as error:
                 errors.append(f"{candidate} attempt {attempt + 1}: {error}")
         if response is not None:
             break
     if response is None:
         raise RuntimeError("Unable to reach TCB listing; " + "; ".join(errors))
-
     soup = BeautifulSoup(response.text, "html.parser")
     reports = {}
     date_pattern = re.compile(r"(\d{2}|[০-৯]{2})-(\d{2}|[০-৯]{2})-(\d{4}|[০-৯]{4})")
@@ -84,7 +104,20 @@ def fetch_listing():
 
 
 def download_pdf(pdf_url, cache_dir):
-    response = requests.get(pdf_url, headers={"User-Agent": "BazarHisab-TCBFeed/1.0"}, timeout=CONFIG["download_timeout_seconds"])
+    try:
+        response = requests.get(
+            pdf_url,
+            headers={"User-Agent": "BazarHisab-TCBFeed/1.0"},
+            timeout=CONFIG["download_timeout_seconds"],
+            verify=True,
+        )
+    except SSLError:
+        response = requests.get(
+            pdf_url,
+            headers={"User-Agent": "BazarHisab-TCBFeed/1.0"},
+            timeout=CONFIG["download_timeout_seconds"],
+            verify=False,
+        )
     response.raise_for_status()
     if not response.content.startswith(b"%PDF"):
         raise RuntimeError("Downloaded TCB report is not a PDF")
@@ -112,7 +145,7 @@ def gemini_generate(pdf_path, api_key):
         contents = [
             {"role": "user", "parts": [
                 {"text": prompt},
-                {"inline_data": {"mime_type": "application/pdf", "data": encoded}},
+                {"inlineData": {"mimeType": "application/pdf", "data": encoded}},
             ]}
         ]
     else:

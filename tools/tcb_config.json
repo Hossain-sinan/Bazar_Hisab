@@ -1,7 +1,8 @@
 {
   "listing_url": "https://tcb.gov.bd/pages/daily-rmps",
   "listing_urls": [
-    "https://tcb.gov.bd/pages/daily-rmps"
+    "https://tcb.gov.bd/pages/daily-rmps",
+    "http://tcb.gov.bd/pages/daily-rmps"
   ],
   "model": "gemini-2.5-flash",
   "api_base_url": "https://generativelanguage.googleapis.com",

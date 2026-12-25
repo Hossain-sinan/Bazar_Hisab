@@ -114,4 +114,28 @@ void main() {
     expect(prices.first.reportDate, '2026-12-23');
     expect(prices.first.reportLink, 'https://objectstorage.example/report.pdf');
   });
+
+  test('parses generated Gemini TCB JSON field names', () {
+    final items = List.generate(
+      25,
+      (index) => {
+        'name_bn': 'আইটেম $index',
+        'name_en': 'Item $index',
+        'group': 'other',
+        'unit': 'kg',
+        'price_low': 50 + index,
+        'price_high': 55 + index,
+        'price_avg': 52.5 + index,
+        'verified': true,
+      },
+    );
+    final prices = MarketPriceService.parseTcbJson(jsonEncode({
+      'schema_version': 1,
+      'report_date': '2026-12-23',
+      'source_url': 'https://objectstorage.example/report.pdf',
+      'items': items,
+    }));
+    expect(prices, hasLength(25));
+    expect(prices.first.marketPrice, 52.5);
+  });
 }

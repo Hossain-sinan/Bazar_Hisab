@@ -685,24 +685,35 @@ class _InsightsScreenState extends State<InsightsScreen> {
         statusCode: null,
         exceptionType: 'TimeoutException',
         messageEn: 'The market server timed out. Showing saved data.',
-        messageBn: 'সার্ভারের উত্তর আসতে দেরি হয়েছে। সংরক্ষিত তথ্য দেখানো হচ্ছে।',
+        messageBn:
+            'সার্ভারের উত্তর আসতে দেরি হয়েছে। সংরক্ষিত তথ্য দেখানো হচ্ছে।',
       );
       return;
     }
 
+    Uri? feedUri;
     // Steps 2-7: Fetch the public report feed, validate its date, cache it, and save settings
     try {
       final feedSetting = await _db.getSetting(TcbConfig.feedSettingKey);
       final feedValue = feedSetting.trim().isEmpty
           ? TcbConfig.feedUrlFromBuild
           : feedSetting.trim();
-      final feedUri = feedValue.isEmpty ? null : Uri.tryParse(feedValue);
+      feedUri = feedValue.isEmpty ? null : Uri.tryParse(feedValue);
       if (feedUri == null || feedUri.scheme != 'https') {
         debugPrint(
             'TCB refresh: TCB_JSON_FEED_URL is not configured or is not HTTPS');
         throw TcbFeedNotConfiguredException();
       }
-      final prices = await _marketService.fetchTcbJsonFeed(feed: feedUri);
+      List<MarketPriceModel> prices;
+      try {
+        prices = await _marketService.fetchTcbJsonFeed(feed: feedUri);
+      } on HttpException catch (_) {
+        if (await _refreshOfficialTcbPdf()) return;
+        rethrow;
+      } on FormatException catch (_) {
+        if (await _refreshOfficialTcbPdf()) return;
+        rethrow;
+      }
       if (prices.isEmpty || prices.length < 10) {
         throw const FormatException('TCB report did not contain enough items.');
       }
@@ -745,21 +756,22 @@ class _InsightsScreenState extends State<InsightsScreen> {
       debugPrint('TCB refresh timeout: $error');
       _setErrorDetail(
         step: 2,
-        stepLabelEn: 'Fetch TCB listing page',
-        stepLabelBn: 'টিসিবি তালিকা পাতা সংগ্রহ',
-        host: 'tcb.gov.bd',
+        stepLabelEn: 'Fetch TCB JSON feed',
+        stepLabelBn: 'টিসিবি জেএসএন ফিড সংগ্রহ',
+        host: feedUri?.host.isEmpty != false ? 'unknown' : feedUri!.host,
         statusCode: null,
         exceptionType: 'TimeoutException',
-        messageEn: 'The market server timed out. Showing saved data.',
-        messageBn: 'সার্ভারের উত্তর আসতে দেরি হয়েছে। সংরক্ষিত তথ্য দেখanao হচ্ছে।',
+        messageEn: 'The market feed timed out. Showing saved data.',
+        messageBn:
+            'সার্ভারের উত্তর আসতে দেরি হয়েছে। সংরক্ষিত তথ্য দেখanao হচ্ছে।',
       );
     } on SocketException catch (error) {
       debugPrint('TCB refresh network error: $error');
       _setErrorDetail(
         step: 2,
-        stepLabelEn: 'Fetch TCB listing page',
-        stepLabelBn: 'টিসিবি তালিকা পাতা সংগ্রহ',
-        host: 'tcb.gov.bd',
+        stepLabelEn: 'Fetch TCB JSON feed',
+        stepLabelBn: 'টিসিবি জেএসএন ফিড সংগ্রহ',
+        host: feedUri?.host.isEmpty != false ? 'unknown' : feedUri!.host,
         statusCode: null,
         exceptionType: 'SocketException',
         messageEn: 'No internet connection. Showing saved market prices.',
@@ -784,23 +796,28 @@ class _InsightsScreenState extends State<InsightsScreen> {
         step: 3,
         stepLabelEn: 'Parse TCB report',
         stepLabelBn: 'টিসিবি রিপোর্ট পড়া',
-        host: 'tcb.gov.bd',
+        host: feedUri?.host.isEmpty != false ? 'unknown' : feedUri!.host,
         statusCode: null,
         exceptionType: 'FormatException',
-        messageEn: 'Could not read the latest TCB report. Your previous data is safe.',
+        messageEn:
+            'Could not read the latest TCB report. Your previous data is safe.',
         messageBn: 'নতুন টিসিবি প্রতিবেদন পড়া যায়নি। আগের তথ্য নিরাপদ আছে।',
       );
     } on HttpException catch (error) {
       debugPrint('TCB refresh HTTP error: $error');
       _setErrorDetail(
         step: 2,
-        stepLabelEn: 'Fetch TCB listing page',
-        stepLabelBn: 'টিসিবি তালিকা পাতা সংগ্রহ',
-        host: 'tcb.gov.bd',
+        stepLabelEn: 'Fetch TCB JSON feed',
+        stepLabelBn: 'টিসিবি জেএসএন ফিড সংগ্রহ',
+        host: feedUri?.host.isEmpty != false ? 'unknown' : feedUri!.host,
         statusCode: _extractStatusCode(error.toString()),
         exceptionType: 'HttpException',
-        messageEn: 'Market data server is temporarily unavailable. Showing saved data.',
-        messageBn: 'বাজারদরের সার্ভার সাময়িকভাবে কাজ করছে না। সংরক্ষিত তথ্য দেখanao হচ্ছে।',
+        messageEn: _extractStatusCode(error.toString()) == 404
+            ? 'The published market feed does not exist yet (404). Add the Gemini API key and generate latest.json, or import the TCB PDF.'
+            : 'Market feed server is temporarily unavailable. Showing saved data.',
+        messageBn: _extractStatusCode(error.toString()) == 404
+            ? 'প্রকাশিত বাজারদর ফিড এখনো তৈরি হয়নি (404)। Gemini API key যোগ করে latest.json তৈরি করুন অথবা টিসিবি পিডিএফ আমদানি করুন।'
+            : 'বাজারদর ফিড সার্ভার সাময়িকভাবে কাজ করছে না। সংরক্ষিত তথ্য দেখানো হচ্ছে।',
       );
     } catch (error, stackTrace) {
       debugPrint('TCB refresh unexpected error: $error');
@@ -813,10 +830,127 @@ class _InsightsScreenState extends State<InsightsScreen> {
         statusCode: null,
         exceptionType: error.runtimeType.toString(),
         messageEn: 'An unexpected error occurred. Showing saved data.',
-        messageBn: 'একটি অপ্রত্যাশিত ত্রুটি হয়েছে। সংরক্ষিত তথ্য দেখanao হচ্ছে।',
+        messageBn:
+            'একটি অপ্রত্যাশিত ত্রুটি হয়েছে। সংরক্ষিত তথ্য দেখanao হচ্ছে।',
       );
     } finally {
       if (mounted) setState(() => _refreshing = false);
+    }
+  }
+
+  Future<bool> _refreshOfficialTcbPdf() async {
+    final apiKey =
+        (await _secureStorage.read(key: 'gemini_api_key'))?.trim() ?? '';
+    if (apiKey.isEmpty) return false;
+
+    try {
+      final reports = await _marketService.fetchListing(pages: 1);
+      if (reports.isEmpty) return false;
+      final report = reports.first;
+      final pdfResponse =
+          await http.get(Uri.parse(report.pdfLink), headers: const {
+        'User-Agent': 'BazarHisab/1.0',
+      }).timeout(const Duration(seconds: 60));
+      final pdfBytes = pdfResponse.bodyBytes;
+      if (pdfResponse.statusCode != 200 ||
+          pdfBytes.length < 5 ||
+          pdfBytes[0] != 0x25 ||
+          pdfBytes[1] != 0x50 ||
+          pdfBytes[2] != 0x44 ||
+          pdfBytes[3] != 0x46 ||
+          pdfBytes[4] != 0x2D) {
+        return false;
+      }
+
+      const prompt =
+          'Extract every row from this official TCB Dhaka daily retail price PDF. '
+          'Return a JSON object with report_date and items. '
+          'Each item must contain name_bn, name_en, group, unit, price_low, '
+          'price_high, price_avg, prev_week, prev_month, prev_year, and verified. '
+          'Use null for missing values.';
+      final uri = Uri.parse(
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+      );
+      final response = await http
+          .post(
+            uri,
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': apiKey,
+            },
+            body: jsonEncode({
+              'contents': [
+                {
+                  'role': 'user',
+                  'parts': [
+                    {'text': prompt},
+                    {
+                      'inlineData': {
+                        'mimeType': 'application/pdf',
+                        'data': base64Encode(pdfBytes),
+                      },
+                    },
+                  ],
+                },
+              ],
+              'generationConfig': {
+                'temperature': 0,
+                'responseMimeType': 'application/json',
+              },
+            }),
+          )
+          .timeout(const Duration(seconds: 120));
+      if (response.statusCode != 200) return false;
+
+      final payload = jsonDecode(response.body);
+      if (payload is! Map ||
+          payload['candidates'] is! List ||
+          (payload['candidates'] as List).isEmpty) {
+        return false;
+      }
+      final candidate = (payload['candidates'] as List).first;
+      if (candidate is! Map ||
+          candidate['content'] is! Map ||
+          (candidate['content'] as Map)['parts'] is! List) {
+        return false;
+      }
+      final parts = (candidate['content'] as Map)['parts'] as List;
+      final textPart =
+          parts.whereType<Map>().map((part) => part['text']).firstWhere(
+                (text) => text is String && text.toString().trim().isNotEmpty,
+                orElse: () => null,
+              );
+      if (textPart is! String) return false;
+
+      final reportJson = jsonDecode(textPart);
+      final prices = MarketPriceService.parseTcbJson(jsonEncode(reportJson));
+      if (prices.isEmpty || prices.first.reportDate != report.reportDate) {
+        return false;
+      }
+
+      await _db.cacheTcbReport(prices);
+      await _db.setSetting(
+        TcbConfig.latestReportSettingKey,
+        report.reportDate,
+      );
+      await _db.setSetting(
+        TcbConfig.lastRefreshedSettingKey,
+        DateTime.now().toIso8601String(),
+      );
+      await _load();
+      await _checkAlerts();
+      if (mounted) {
+        setState(() {
+          _statusMessage = _language == 'bn'
+              ? 'Official TCB report updated: ${_formatReportDate(report.reportDate)}'
+              : 'Official TCB report updated: ${_formatReportDate(report.reportDate)}';
+        });
+      }
+      return true;
+    } catch (error, stackTrace) {
+      debugPrint('Official TCB PDF fallback failed: $error');
+      debugPrint('$stackTrace');
+      return false;
     }
   }
 
@@ -902,9 +1036,11 @@ class _InsightsScreenState extends State<InsightsScreen> {
       if (message != null) {
         _error = message;
       } else if (_language == 'bn') {
-        _error = 'বাজারদরের সার্ভার সাময়িকভাবে কাজ করছে না। সংরক্ষিত তথ্য দেখanao হচ্ছে।';
+        _error =
+            'বাজারদরের সার্ভার সাময়িকভাবে কাজ করছে না। সংরক্ষিত তথ্য দেখanao হচ্ছে।';
       } else {
-        _error = 'Market data server is temporarily unavailable. Showing saved data.';
+        _error =
+            'Market data server is temporarily unavailable. Showing saved data.';
       }
     });
   }
@@ -1412,51 +1548,81 @@ class _InsightsScreenState extends State<InsightsScreen> {
     setState(() => _refreshing = true);
     try {
       if (bytes.length > 20 * 1024 * 1024) {
-        throw const FormatException('The PDF is larger than the 20 MB inline limit.');
+        throw const FormatException(
+            'The PDF is larger than the 20 MB inline limit.');
       }
       const prompt =
           'Extract every row from this official TCB Dhaka daily retail price PDF. '
-          'Do not guess or calculate. Return the exact report date, title, Bangla name, '
-          'English name, unit, low, high, average, previous week/month/year values, '
-          'and verified true only if the values are confirmed.';
+          'Do not guess or calculate. Return a JSON object with report_date and items. '
+          'Each item must contain name_bn, name_en, group, unit, price_low, price_high, '
+          'price_avg, prev_week, prev_month, prev_year, and verified. '
+          'Use null for missing values and only set verified true when the value appears in the PDF.';
       final uri = Uri.parse(
-        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$apiKey',
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
       );
-      final response = await http.post(
-        uri,
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'contents': [
-            {
-              'role': 'user',
-              'parts': [
-                {'text': prompt},
+      final response = await http
+          .post(
+            uri,
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': apiKey,
+            },
+            body: jsonEncode({
+              'contents': [
                 {
-                  'inline_data': {
-                    'mime_type': 'application/pdf',
-                    'data': base64Encode(bytes),
-                  },
+                  'role': 'user',
+                  'parts': [
+                    {'text': prompt},
+                    {
+                      'inlineData': {
+                        'mimeType': 'application/pdf',
+                        'data': base64Encode(bytes),
+                      },
+                    },
+                  ],
                 },
               ],
-            },
-          ],
-          'generationConfig': {
-            'temperature': 0,
-            'responseMimeType': 'application/json',
-          },
-        }),
-      ).timeout(const Duration(seconds: 30));
+              'generationConfig': {
+                'temperature': 0,
+                'responseMimeType': 'application/json',
+              },
+            }),
+          )
+          .timeout(const Duration(seconds: 120));
       if (response.statusCode != 200) {
         throw HttpException(
           'Gemini returned ${response.statusCode}: ${response.body}',
         );
       }
       final payload = jsonDecode(response.body);
-      final text = payload['candidates'][0]['content']['parts'][0]['text'];
-      final report = jsonDecode(text);
+      if (payload is! Map ||
+          payload['candidates'] is! List ||
+          (payload['candidates'] as List).isEmpty) {
+        throw const FormatException('Gemini returned no usable response.');
+      }
+      final candidate = (payload['candidates'] as List).first;
+      if (candidate is! Map ||
+          candidate['content'] is! Map ||
+          (candidate['content'] as Map)['parts'] is! List) {
+        throw const FormatException('Gemini returned an invalid response.');
+      }
+      final parts = (candidate['content'] as Map)['parts'] as List;
+      if (parts.isEmpty) {
+        throw const FormatException('Gemini returned an empty response.');
+      }
+      final textPart =
+          parts.whereType<Map>().map((part) => part['text']).firstWhere(
+                (text) => text is String && text.toString().trim().isNotEmpty,
+                orElse: () => null,
+              );
+      if (textPart is! String) {
+        throw const FormatException('Gemini returned no JSON text.');
+      }
+      final report = jsonDecode(textPart);
       final prices = MarketPriceService.parseTcbJson(jsonEncode(report));
       if (prices.isEmpty) {
-        throw const FormatException('The PDF did not contain enough valid prices.');
+        throw const FormatException(
+            'The PDF did not contain enough valid prices.');
       }
       await _db.cacheTcbReport(prices);
       await _db.setSetting(
@@ -1479,7 +1645,8 @@ class _InsightsScreenState extends State<InsightsScreen> {
         statusCode: _extractStatusCode(error.toString()),
         exceptionType: 'HttpException',
         messageEn: 'Gemini PDF import failed. Showing saved prices.',
-        messageBn: 'Gemini পিডিএফ আমদানি ব্যর্থ হয়েছে। সংরক্ষিত দাম দেখানো হচ্ছে।',
+        messageBn:
+            'Gemini পিডিএফ আমদানি ব্যর্থ হয়েছে। সংরক্ষিত দাম দেখানো হচ্ছে।',
       );
     } on TimeoutException {
       _setErrorDetail(
@@ -1513,9 +1680,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
     final apiKey = await _secureStorage.read(key: 'gemini_api_key') ?? '';
     if (!mounted) return;
     final feedController = TextEditingController(
-      text: feedSaved.isEmpty
-          ? TcbConfig.feedUrlFromBuild
-          : feedSaved,
+      text: feedSaved.isEmpty ? TcbConfig.feedUrlFromBuild : feedSaved,
     );
     final keyController = TextEditingController(text: apiKey);
     final result = await showDialog<bool>(
@@ -1750,15 +1915,13 @@ class _InsightsScreenState extends State<InsightsScreen> {
                   children: [
                     Expanded(
                       child: Text(_error!,
-                          style:
-                              TextStyle(color: Theme.of(context).colorScheme.error)),
+                          style: TextStyle(
+                              color: Theme.of(context).colorScheme.error)),
                     ),
                     if (_errorDetail != null)
                       IconButton(
                         icon: const Icon(Icons.info_outline),
-                        tooltip: _language == 'bn'
-                            ? 'বিস্তারিত'
-                            : 'Details',
+                        tooltip: _language == 'bn' ? 'বিস্তারিত' : 'Details',
                         onPressed: _showErrorDetailsDialog,
                         visualDensity: VisualDensity.compact,
                         padding: EdgeInsets.zero,
@@ -2000,12 +2163,9 @@ class _InsightsScreenState extends State<InsightsScreen> {
                     '${_formatReportDate(_marketPrice(item)!.reportDate.isEmpty ? _marketPrice(item)!.updatedAt : _marketPrice(item)!.reportDate)}',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
-                if (_marketPrice(item) != null &&
-                    !_marketPrice(item)!.verified)
+                if (_marketPrice(item) != null && !_marketPrice(item)!.verified)
                   Text(
-                    _language == 'bn'
-                        ? '⚠ যাচাই প্রয়োজন'
-                        : '⚠ check',
+                    _language == 'bn' ? '⚠ যাচাই প্রয়োজন' : '⚠ check',
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                       fontWeight: FontWeight.bold,

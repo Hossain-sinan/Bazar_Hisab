@@ -16,14 +16,13 @@ class MarketPriceService {
     final reports = <TcbReport>[];
     for (var page = 1; page <= pages; page++) {
       final uri = page == 1 ? base : Uri.parse('${base.toString()}?page=$page');
-      final response = await http
-          .get(uri, headers: {
-            'User-Agent':
-                'Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
-            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-            'Accept-Language': 'bn-BD,bn;q=0.9,en;q=0.8',
-          })
-          .timeout(const Duration(seconds: 30));
+      final response = await http.get(uri, headers: {
+        'User-Agent':
+            'Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+        'Accept':
+            'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'bn-BD,bn;q=0.9,en;q=0.8',
+      }).timeout(const Duration(seconds: 30));
       if (response.statusCode != 200) {
         throw HttpException('TCB listing returned ${response.statusCode}.');
       }
@@ -124,10 +123,17 @@ class MarketPriceService {
       for (final rawItem in items) {
         if (rawItem is! Map) continue;
         final item = Map<String, dynamic>.from(rawItem);
-        final low = _mapDouble(item, ['low', 'lowPrice', 'low_price']);
-        final high = _mapDouble(item, ['high', 'highPrice', 'high_price']);
-        final average =
-            _mapDouble(item, ['average', 'averagePrice', 'average_price']);
+        final low = _mapDouble(
+            item, ['low', 'lowPrice', 'low_price', 'price_low', 'priceLow']);
+        final high = _mapDouble(item,
+            ['high', 'highPrice', 'high_price', 'price_high', 'priceHigh']);
+        final average = _mapDouble(item, [
+          'average',
+          'averagePrice',
+          'average_price',
+          'price_avg',
+          'priceAverage'
+        ]);
         final current = average > 0 ? average : (low + high) / 2;
         final previous =
             _mapDouble(item, ['previous', 'previousAverage', 'previousPrice']);
@@ -140,7 +146,8 @@ class MarketPriceService {
             (item['name_bn'] as String?)?.trim() ??
             '';
         final unit = (item['unit'] as String?)?.trim() ?? 'kg';
-        final verified = item['verified'] is bool ? item['verified'] as bool : true;
+        final verified =
+            item['verified'] is bool ? item['verified'] as bool : true;
         final prevWeek = item['prev_week'] is Map
             ? Map<String, dynamic>.from(item['prev_week'])
             : const <String, dynamic>{};

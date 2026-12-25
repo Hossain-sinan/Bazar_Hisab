@@ -10,6 +10,7 @@ on:
     branches:
       - main
     paths:
+      - ".github/workflows/tcb-market-feed.yml"
       - "tools/tcb_json_feed.py"
       - "tools/tcb_gemini_prompt.txt"
       - "tools/tcb_config.json"
