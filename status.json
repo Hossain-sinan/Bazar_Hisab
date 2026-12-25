@@ -1,5 +1,5 @@
 {
   "ok": false,
   "error": "Unable to reach TCB listing; https://tcb.gov.bd/pages/daily-rmps attempt 1: HTTPSConnectionPool(host='tcb.gov.bd', port=443): Max retries exceeded with url: /pages/daily-rmps (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)'))); https://tcb.gov.bd/pages/daily-rmps attempt 2: HTTPSConnectionPool(host='tcb.gov.bd', port=443): Max retries exceeded with url: /pages/daily-rmps (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)'))); https://tcb.gov.bd/pages/daily-rmps attempt 3: HTTPSConnectionPool(host='tcb.gov.bd', port=443): Max retries exceeded with url: /pages/daily-rmps (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))",
-  "time": "2026-12-25T14:46:53.586913+00:00"
+  "time": "2026-12-25T14:57:03.142606+00:00"
 }
