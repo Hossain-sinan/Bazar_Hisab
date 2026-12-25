@@ -209,8 +209,39 @@ def gemini_generate(pdf_path, api_key):
     try:
         return json.loads(cleaned)
     except json.JSONDecodeError:
-        result, _ = json.JSONDecoder().raw_decode(cleaned)
-        return result
+        try:
+            result, _ = json.JSONDecoder().raw_decode(cleaned)
+            return result
+        except json.JSONDecodeError:
+            repaired = cleaned
+            if "{" in repaired:
+                repaired = repaired[repaired.find("{"):].rstrip()
+            repaired = re.sub(r",\s*$", "", repaired)
+            stack = []
+            in_string = False
+            escaped = False
+            for char in repaired:
+                if escaped:
+                    escaped = False
+                    continue
+                if char == "\\" and in_string:
+                    escaped = True
+                    continue
+                if char == '"':
+                    in_string = not in_string
+                    continue
+                if in_string:
+                    continue
+                if char in "{[":
+                    stack.append("}" if char == "{" else "]")
+                elif char in "}]":
+                    if stack and stack[-1] == char:
+                        stack.pop()
+            if in_string:
+                repaired = repaired + '"'
+            repaired = repaired.rstrip().rstrip(",")
+            repaired = repaired + "".join(reversed(stack))
+            return json.loads(repaired)
 
 
 def number(value):
