@@ -14,5 +14,6 @@
   "api_base_url": "https://generativelanguage.googleapis.com",
   "http_timeout_seconds": 120,
   "download_timeout_seconds": 30,
-  "inline_pdf_max_bytes": 20000000
+  "inline_pdf_max_bytes": 20000000,
+  "public_latest_url": "https://hossain-sinan.github.io/Bazar_Hisab/latest.json"
 }

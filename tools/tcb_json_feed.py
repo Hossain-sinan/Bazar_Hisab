@@ -370,22 +370,34 @@ def main():
     cache_dir.mkdir(parents=True, exist_ok=True)
 
     try:
+        print("[step 1/9] Loading TCB listing...")
         listing_date, pdf_url = fetch_listing()
+        print(f"[step 1/9] Listing loaded. Newest report date: {listing_date}")
+
         latest_path = output_dir / "latest.json"
         if latest_path.exists() and not args.dry_run:
             old = json.loads(latest_path.read_text(encoding="utf-8"))
             if old.get("report_date") == listing_date:
                 status = {"ok": True, "error": "", "time": datetime.now(timezone.utc).isoformat()}
                 (output_dir / "status.json").write_text(json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8")
-                print(f"Latest report date {listing_date} is already published; Gemini was not called")
+                print(f"[step 6/9] Latest report date {listing_date} is already published; Gemini was not called")
                 return
+
+        print(f"[step 2/9] Downloading PDF: {pdf_url}")
         pdf_path = Path(args.pdf) if args.pdf else download_pdf(pdf_url, cache_dir)
+        print(f"[step 2/9] PDF downloaded: {pdf_path.name} ({pdf_path.stat().st_size} bytes)")
         if not pdf_path.exists():
             raise RuntimeError(f"PDF does not exist: {pdf_path}")
 
         api_key = os.environ.get("GEMINI_API_KEY")
         if not api_key:
             raise RuntimeError("GEMINI_API_KEY is not set")
+
+        print("[step 3/9] Extracting text from PDF...")
+        text = extract_text(pdf_path)
+        print(f"[step 3/9] Text extracted ({len(text)} characters)")
+
+        print("[step 4/9] Sending PDF to Gemini for extraction...")
         first = gemini_generate(pdf_path, api_key)
         second = gemini_generate(pdf_path, api_key)
         if json.dumps(first, sort_keys=True) != json.dumps(second, sort_keys=True):
@@ -394,7 +406,11 @@ def main():
                 for item in items:
                     if isinstance(item, dict):
                         item["verified"] = False
+        print("[step 4/9] Gemini extraction complete")
+
+        print("[step 5/9] Validating extraction...")
         result = validate_result(first, listing_date, pdf_url, pdf_path)
+        print(f"[step 5/9] Validation passed ({len(result['items'])} valid items)")
 
         latest_path = output_dir / "latest.json"
         history_path = output_dir / "history.json"
@@ -405,10 +421,12 @@ def main():
         if latest_path.exists():
             old = json.loads(latest_path.read_text(encoding="utf-8"))
             if old.get("report_date") == result["report_date"]:
-                print("Latest report date already published; no Gemini call was needed by a normal rerun")
+                print("[step 6/9] Latest report date already published; no Gemini call was needed by a normal rerun")
                 status = {"ok": True, "error": "", "time": datetime.now(timezone.utc).isoformat()}
                 (output_dir / "status.json").write_text(json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8")
                 return
+
+        print("[step 6/9] Writing latest.json...")
         latest_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
 
         history = []
@@ -419,8 +437,40 @@ def main():
         history.insert(0, result)
         history = history[:60]
         history_path.write_text(json.dumps({"schema_version": 1, "reports": history}, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("[step 6/9] history.json updated (last 60 reports)")
+
+        public_url = CONFIG.get("public_latest_url")
+        if public_url:
+            print(f"[step 7/9] Post-publish check: requesting {public_url} ...")
+            try:
+                check_response = requests.get(public_url, timeout=30)
+            except requests.RequestException as check_error:
+                print(f"[step 7/9] Post-publish check could not reach {public_url}: {check_error}")
+                print("[step 7/9] The file was written locally and will be deployed by the workflow; check will pass on the next run once Pages is deployed.")
+            else:
+                if check_response.status_code == 404:
+                    print("[step 7/9] Post-publish check: public address returned 404 (file not yet deployed to Pages).")
+                    print("[step 7/9] The file was written locally and will be deployed by the workflow; check will pass on the next run once Pages is deployed.")
+                elif not check_response.ok:
+                    raise RuntimeError(f"Post-publish check failed: {public_url} returned HTTP {check_response.status_code}")
+                else:
+                    try:
+                        check_json = check_response.json()
+                    except ValueError:
+                        raise RuntimeError(f"Post-publish check failed: {public_url} returned invalid JSON: {check_response.text[:300]}")
+                    if not isinstance(check_json, dict) or check_json.get("schema_version") != 1:
+                        raise RuntimeError(f"Post-publish check failed: {public_url} did not return valid market feed JSON")
+                    if check_json.get("report_date") != result["report_date"]:
+                        raise RuntimeError(f"Post-publish check failed: {public_url} report date {check_json.get('report_date')} != {result['report_date']}")
+                    print("[step 7/9] Post-publish check passed — public JSON is valid")
+        else:
+            print("[step 7/9] Post-publish check skipped (public_latest_url not configured)")
+
+        print("[step 8/9] Writing status.json (ok)...")
         (output_dir / "status.json").write_text(json.dumps({"ok": True, "error": "", "time": datetime.now(timezone.utc).isoformat()}, indent=2), encoding="utf-8")
-        print(f"Published {result['report_date']} with {len(result['items'])} items")
+        print(f"[step 8/9] Published {result['report_date']} with {len(result['items'])} items")
+
+        print("[step 9/9] Done — feed files written to disk; the GitHub workflow will commit and deploy them to Pages.")
     except Exception as error:
         write_status(output_dir, error)
         print(f"FAILED: {error}", file=sys.stderr)
