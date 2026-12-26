@@ -1,0 +1,1007 @@
+{
+  "schema_version": 1,
+  "reports": [
+    {
+      "schema_version": 1,
+      "report_date": "2026-12-24",
+      "items": [
+        {
+          "name_bn": "চাল সুগন্ধী (পোলাও)",
+          "name_en": "Rice Sugandhi (Polao)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 100.0,
+          "price_high": 120.0,
+          "price_avg": 110.0,
+          "prev_week": {
+            "low": 100
+          },
+          "prev_year": {
+            "low": 120
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "চাল সুগন্ধী (কাটারি ভোগ)",
+          "name_en": "Rice Sugandhi (Katari Bhog)",
+          "group": "other",
+          "unit": "প্রতি কেজি প্যাকেট",
+          "price_low": 200.0,
+          "price_high": 200.0,
+          "price_avg": 200.0,
+          "prev_week": {
+            "low": 200
+          },
+          "prev_year": {
+            "low": 200
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "চাল সরু (নাজির)",
+          "name_en": "Rice Saru (Nazir)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 80.0,
+          "price_high": 90.0,
+          "price_avg": 85.0,
+          "prev_week": {
+            "low": 80
+          },
+          "prev_year": {
+            "low": 90
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "চাল সরু (মিনিকেট)",
+          "name_en": "Rice Saru (Miniket)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 66.0,
+          "price_high": 80.0,
+          "price_avg": 73.0,
+          "prev_week": {
+            "low": 70
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "চাল (মাঝारी) (পাইজাম)",
+          "name_en": "Rice Medium (Paijam)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 52.0,
+          "price_high": 60.0,
+          "price_avg": 56.0,
+          "prev_week": {
+            "low": 52
+          },
+          "prev_year": {
+            "low": 58
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "চাল (মাঝারী) (আটশ)",
+          "name_en": "Rice Medium (Atosh)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 53.0,
+          "price_high": 60.0,
+          "price_avg": 56.5,
+          "prev_week": {
+            "low": 53
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "চাল (মোটা)/স্বর্ণা/চাদনা ইরি",
+          "name_en": "Rice Coarse/Swarna/Chandna",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 44.0,
+          "price_high": 48.0,
+          "price_avg": 46.0,
+          "prev_week": {
+            "low": 44
+          },
+          "prev_year": {
+            "low": 48
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "আটা সাধারণ (খোলা)",
+          "name_en": "Atta Regular (Open)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 45.0,
+          "price_high": 50.0,
+          "price_avg": 47.5,
+          "prev_week": {
+            "low": 50
+          },
+          "prev_year": {
+            "low": 45
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "আটা (প্যাকেট)",
+          "name_en": "Atta (Packet)",
+          "group": "other",
+          "unit": "প্রতি কেজি প্যাকেট",
+          "price_low": 60.0,
+          "price_high": 70.0,
+          "price_avg": 65.0,
+          "prev_week": {
+            "low": 60
+          },
+          "prev_year": {
+            "low": 55
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "ময়দা (খোলা)",
+          "name_en": "Maida (Open)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 65.0,
+          "price_high": 70.0,
+          "price_avg": 67.5,
+          "prev_week": {
+            "low": 70
+          },
+          "prev_year": {
+            "low": 62
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "ময়দা (প্যাকেট)",
+          "name_en": "Maida (Packet)",
+          "group": "other",
+          "unit": "প্রতি কেজি প্যাকেট",
+          "price_low": 80.0,
+          "price_high": 90.0,
+          "price_avg": 85.0,
+          "prev_week": {
+            "low": 80
+          },
+          "prev_year": {
+            "low": 72
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "সয়াবিন তেল (লুজ)",
+          "name_en": "Soybean Oil (Loose)",
+          "group": "other",
+          "unit": "প্রতি লিটার",
+          "price_low": 150.0,
+          "price_high": 156.0,
+          "price_avg": 153.0,
+          "prev_week": {
+            "low": 150
+          },
+          "prev_year": {
+            "low": 142
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "সয়াবিন তেল (বোতল)",
+          "name_en": "Soybean Oil (Bottle)",
+          "group": "other",
+          "unit": "৫ লিটার",
+          "price_low": 1035.0,
+          "price_high": 1035.0,
+          "price_avg": 1035.0,
+          "prev_week": {
+            "low": 1035
+          },
+          "prev_year": {
+            "low": 980
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "সয়াবিন তেল (বোতল)",
+          "name_en": "Soybean Oil (Bottle)",
+          "group": "other",
+          "unit": "২ লিটার",
+          "price_low": 414.0,
+          "price_high": 414.0,
+          "price_avg": 414.0,
+          "prev_week": {
+            "low": 414
+          },
+          "prev_year": {
+            "low": 398
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "সয়াবিন তেল (বোতল)",
+          "name_en": "Soybean Oil (Bottle)",
+          "group": "other",
+          "unit": "১ লিটার",
+          "price_low": 207.0,
+          "price_high": 209.0,
+          "price_avg": 208.0,
+          "prev_week": {
+            "low": 207
+          },
+          "prev_year": {
+            "low": 198
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "পাম অয়েল (লুজ)",
+          "name_en": "Palm Oil (Loose)",
+          "group": "other",
+          "unit": "প্রতি লিটার",
+          "price_low": 148.0,
+          "price_high": 172.0,
+          "price_avg": 160.0,
+          "prev_week": {
+            "low": 148
+          },
+          "prev_year": {
+            "low": 142
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "সুপার পাম অয়েল (লুজ)",
+          "name_en": "Super Palm Oil (Loose)",
+          "group": "other",
+          "unit": "প্রতি লিটার",
+          "price_low": 170.0,
+          "price_high": 175.0,
+          "price_avg": 172.5,
+          "prev_week": {
+            "low": 170
+          },
+          "prev_year": {
+            "low": 148
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "রাইস ব্রান তেল (বোতল)",
+          "name_en": "Rice Bran Oil (Bottle)",
+          "group": "other",
+          "unit": "৫ লিটার",
+          "price_low": 1200.0,
+          "price_high": 1200.0,
+          "price_avg": 1200.0,
+          "prev_week": {
+            "low": 1200
+          },
+          "prev_year": {
+            "low": 1060
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "মসুর ডাল (বড় দানা)",
+          "name_en": "Lentil (Coarse)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 90.0,
+          "price_high": 100.0,
+          "price_avg": 95.0,
+          "prev_week": {
+            "low": 90
+          },
+          "prev_year": {
+            "low": 100
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "মসুর ডাল (মাঝारी দানা)",
+          "name_en": "Lentil (Medium)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 115.0,
+          "price_high": 120.0,
+          "price_avg": 117.5,
+          "prev_week": {
+            "low": 115
+          },
+          "prev_year": {
+            "low": 125
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "মসুর ডাল (ছোট দানা)",
+          "name_en": "Lentil (Fine)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 140.0,
+          "price_high": 160.0,
+          "price_avg": 150.0,
+          "prev_week": {
+            "low": 140
+          },
+          "prev_year": {
+            "low": 140
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "মুগ ডাল (মানভেদে)",
+          "name_en": "Mung Dal",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 150.0,
+          "price_high": 170.0,
+          "price_avg": 160.0,
+          "prev_week": {
+            "low": 150
+          },
+          "prev_year": {
+            "low": 160
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "একর ডাল",
+          "name_en": "Khesari Dal",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 60.0,
+          "price_high": 75.0,
+          "price_avg": 67.5,
+          "prev_week": {
+            "low": 60
+          },
+          "prev_year": {
+            "low": 60
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "ছোলা (মানভেদে)",
+          "name_en": "Chickpeas",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 110.0,
+          "price_high": 120.0,
+          "price_avg": 115.0,
+          "prev_week": {
+            "low": 110
+          },
+          "prev_year": {
+            "low": 100
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "আলু (পুরাতন)",
+          "name_en": "Potato (Old)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 25.0,
+          "price_high": 30.0,
+          "price_avg": 27.5,
+          "prev_week": {
+            "low": 30
+          },
+          "prev_year": {
+            "low": 30
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "পেঁয়াজ (দেশী)",
+          "name_en": "Onion (Local)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 50.0,
+          "price_high": 62.0,
+          "price_avg": 56.0,
+          "prev_week": {
+            "low": 55
+          },
+          "prev_year": {
+            "low": 60
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "রসুন (দেশী)",
+          "name_en": "Garlic (Local)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 140.0,
+          "price_high": 160.0,
+          "price_avg": 150.0,
+          "prev_week": {
+            "low": 140
+          },
+          "prev_year": {
+            "low": 80
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "রসুন (আমদানি)",
+          "name_en": "Garlic (Imported)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 140.0,
+          "price_high": 160.0,
+          "price_avg": 150.0,
+          "prev_week": {
+            "low": 140
+          },
+          "prev_year": {
+            "low": 160
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "শুকনা মরিচ (দেশী)",
+          "name_en": "Dry Chilli (Local)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 320.0,
+          "price_high": 360.0,
+          "price_avg": 340.0,
+          "prev_week": {
+            "low": 320
+          },
+          "prev_year": {
+            "low": 200
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "শুকনা মরিচ (আমদানি)",
+          "name_en": "Dry Chilli (Imported)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 380.0,
+          "price_high": 440.0,
+          "price_avg": 410.0,
+          "prev_week": {
+            "low": 380
+          },
+          "prev_year": {
+            "low": 300
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "হলুদ (দেশী)",
+          "name_en": "Turmeric (Local)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 320.0,
+          "price_high": 340.0,
+          "price_avg": 330.0,
+          "prev_week": {
+            "low": 320
+          },
+          "prev_year": {
+            "low": 300
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "হলুদ (আমদানি)",
+          "name_en": "Turmeric (Imported)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 300.0,
+          "price_high": 350.0,
+          "price_avg": 325.0,
+          "prev_week": {
+            "low": 300
+          },
+          "prev_year": {
+            "low": 300
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "আদা (দেশী)",
+          "name_en": "Ginger (Local)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 140.0,
+          "price_high": 180.0,
+          "price_avg": 160.0,
+          "prev_week": {
+            "low": 140
+          },
+          "prev_year": {
+            "low": 180
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "আদা (আমদানি)",
+          "name_en": "Ginger (Imported)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 120.0,
+          "price_high": 160.0,
+          "price_avg": 140.0,
+          "prev_week": {
+            "low": 120
+          },
+          "prev_year": {
+            "low": 140
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "জিরা",
+          "name_en": "Cumin",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 600.0,
+          "price_high": 700.0,
+          "price_avg": 650.0,
+          "prev_week": {
+            "low": 600
+          },
+          "prev_year": {
+            "low": 680
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "দারুচিনি",
+          "name_en": "Cinnamon",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 600.0,
+          "price_high": 700.0,
+          "price_avg": 650.0,
+          "prev_week": {
+            "low": 600
+          },
+          "prev_year": {
+            "low": 440
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "লবঙ্গ",
+          "name_en": "Cloves",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 1500.0,
+          "price_high": 1700.0,
+          "price_avg": 1600.0,
+          "prev_week": {
+            "low": 1500
+          },
+          "prev_year": {
+            "low": 1030
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "এলাচ (ছোট)",
+          "name_en": "Cardamom (Small)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 6000.0,
+          "price_high": 6300.0,
+          "price_avg": 6150.0,
+          "prev_week": {
+            "low": 6000
+          },
+          "prev_year": {
+            "low": 4400
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "ধনে",
+          "name_en": "Coriander",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 200.0,
+          "price_high": 250.0,
+          "price_avg": 225.0,
+          "prev_week": {
+            "low": 200
+          },
+          "prev_year": {
+            "low": 180
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "তেজপাতা",
+          "name_en": "Bay Leaf",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 240.0,
+          "price_high": 260.0,
+          "price_avg": 250.0,
+          "prev_week": {
+            "low": 240
+          },
+          "prev_year": {
+            "low": 160
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "রুই",
+          "name_en": "Rui Fish",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 300.0,
+          "price_high": 450.0,
+          "price_avg": 375.0,
+          "prev_week": {
+            "low": 300
+          },
+          "prev_year": {
+            "low": 300
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "পাঙ্গাস",
+          "name_en": "Pangas Fish",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 200.0,
+          "price_high": 260.0,
+          "price_avg": 230.0,
+          "prev_week": {
+            "low": 200
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "ইলিশ (ওজন ভেদে)",
+          "name_en": "Hilsa Fish",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 1000.0,
+          "price_high": 2400.0,
+          "price_avg": 1700.0,
+          "prev_week": {
+            "low": 1000
+          },
+          "prev_year": {
+            "low": 800
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "গরু",
+          "name_en": "Beef",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 750.0,
+          "price_high": 800.0,
+          "price_avg": 775.0,
+          "prev_week": {
+            "low": 750
+          },
+          "prev_year": {
+            "low": 650
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "খাসী",
+          "name_en": "Mutton",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 1000.0,
+          "price_high": 1200.0,
+          "price_avg": 1100.0,
+          "prev_week": {
+            "low": 1000
+          },
+          "prev_year": {
+            "low": 1000
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "মুরগী (ব্রয়লার)",
+          "name_en": "Broiler Chicken",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 170.0,
+          "price_high": 180.0,
+          "price_avg": 175.0,
+          "prev_week": {
+            "low": 170
+          },
+          "prev_year": {
+            "low": 140
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "মুরগী (সোনালী)",
+          "name_en": "Sonali Chicken",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 310.0,
+          "price_high": 340.0,
+          "price_avg": 325.0,
+          "prev_week": {
+            "low": 310
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "মুরগী (দেশী)",
+          "name_en": "Local Chicken",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 600.0,
+          "price_high": 700.0,
+          "price_avg": 650.0,
+          "prev_week": {
+            "low": 600
+          },
+          "prev_year": {
+            "low": 550
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "ডানো",
+          "name_en": "Dano Milk Powder",
+          "group": "other",
+          "unit": "১ কেজি",
+          "price_low": 830.0,
+          "price_high": 850.0,
+          "price_avg": 840.0,
+          "prev_week": {
+            "low": 840
+          },
+          "prev_year": {
+            "low": 720
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "ডিপ্লোমা (নিউজিল্যান্ড)",
+          "name_en": "Diploma Milk Powder",
+          "group": "other",
+          "unit": "১ কেজি",
+          "price_low": 900.0,
+          "price_high": 930.0,
+          "price_avg": 915.0,
+          "prev_week": {
+            "low": 900
+          },
+          "prev_year": {
+            "low": 840
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "ফ্রেশ",
+          "name_en": "Fresh Milk Powder",
+          "group": "other",
+          "unit": "১ কেজি",
+          "price_low": 840.0,
+          "price_high": 890.0,
+          "price_avg": 865.0,
+          "prev_week": {
+            "low": 870
+          },
+          "prev_year": {
+            "low": 830
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "মার্কস",
+          "name_en": "Marks Milk Powder",
+          "group": "other",
+          "unit": "১ কেজি",
+          "price_low": 850.0,
+          "price_high": 890.0,
+          "price_avg": 870.0,
+          "prev_week": {
+            "low": 870
+          },
+          "prev_year": {
+            "low": 800
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "চিনি",
+          "name_en": "Sugar",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 130.0,
+          "price_high": 135.0,
+          "price_avg": 132.5,
+          "prev_week": {
+            "low": 130
+          },
+          "prev_year": {
+            "low": 95
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "মসুর (মাছেরী,চিপলেট নন,বজ্র)",
+          "name_en": "Lentil (Chiplet)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 320.0,
+          "price_high": 600.0,
+          "price_avg": 460.0,
+          "prev_week": {
+            "low": 320
+          },
+          "prev_year": {
+            "low": 380
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "লবণ (প্যাকেট-আয়োডিনযুক্ত)",
+          "name_en": "Salt (Iodised Packet)",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 40.0,
+          "price_high": 42.0,
+          "price_avg": 41.0,
+          "prev_week": {
+            "low": 40
+          },
+          "prev_year": {
+            "low": 38
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "লেবু",
+          "name_en": "Lemon",
+          "group": "other",
+          "unit": "প্রতি হালি",
+          "price_low": 20.0,
+          "price_high": 30.0,
+          "price_avg": 25.0,
+          "prev_week": {
+            "low": 30
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "কাঁচামরিচ",
+          "name_en": "Green Chilli",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 100.0,
+          "price_high": 220.0,
+          "price_avg": 160.0,
+          "prev_week": {
+            "low": 80
+          },
+          "prev_year": {
+            "low": 100
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "বেগুন",
+          "name_en": "Eggplant",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 100.0,
+          "price_high": 150.0,
+          "price_avg": 125.0,
+          "prev_week": {
+            "low": 80
+          },
+          "prev_year": {
+            "low": 60
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "শসা",
+          "name_en": "Cucumber",
+          "group": "other",
+          "unit": "প্রতি কেজি",
+          "price_low": 60.0,
+          "price_high": 90.0,
+          "price_avg": 75.0,
+          "prev_week": {
+            "low": 60
+          },
+          "prev_year": {
+            "low": 60
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "ডিম (ফার্ম)",
+          "name_en": "Egg (Farm)",
+          "group": "other",
+          "unit": "প্রতি হালি",
+          "price_low": 40.0,
+          "price_high": 48.0,
+          "price_avg": 44.0,
+          "prev_week": {
+            "low": 42
+          },
+          "prev_year": {
+            "low": 36
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "লেপার কাপাত (সাদা)",
+          "name_en": "Paper (White)",
+          "group": "other",
+          "unit": "প্রতি দিস্তা",
+          "price_low": 30.0,
+          "price_high": 38.0,
+          "price_avg": 34.0,
+          "prev_week": {
+            "low": 30
+          },
+          "prev_year": {
+            "low": 30
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "এম.এস রড (৬০ গ্রেড)",
+          "name_en": "M.S Rod (60 Grade)",
+          "group": "other",
+          "unit": "প্রতি মেট্রিক টন",
+          "price_low": 85500.0,
+          "price_high": 89000.0,
+          "price_avg": 87250.0,
+          "prev_week": {
+            "low": 85500
+          },
+          "prev_year": {
+            "low": 80000
+          },
+          "verified": false
+        },
+        {
+          "name_bn": "এম.এস রড (৪০ গ্রেড)",
+          "name_en": "M.S Rod (40 Grade)",
+          "group": "other",
+          "unit": "প্রতি মেট্রিক টন",
+          "price_low": 83000.0,
+          "price_high": 88000.0,
+          "price_avg": 85500.0,
+          "prev_week": {
+            "low": 83000
+          },
+          "prev_year": {
+            "low": 76000
+          },
+          "verified": false
+        }
+      ],
+      "fetched_at": "2026-12-26T14:00:22.591868+00:00",
+      "source": "TCB Dhaka retail",
+      "source_url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-tcb/2026/11/04eb583c-c031-484b-9948-45921cd6d288.pdf"
+    }
+  ]
+}
